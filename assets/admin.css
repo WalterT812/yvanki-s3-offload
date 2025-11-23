@@ -1,0 +1,59 @@
+/**
+ * Admin styles for Yvanki S3 Offload
+ */
+
+.yvanki-s3-content {
+	margin-top: 20px;
+}
+
+.yvanki-s3-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 20px;
+}
+
+.yvanki-s3-stat-card {
+	background: #fff;
+	border: 1px solid #ccd0d4;
+	border-radius: 4px;
+	padding: 20px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.yvanki-s3-stat-card h3 {
+	margin: 0 0 10px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #555;
+}
+
+.yvanki-s3-stat-number {
+	margin: 0;
+	font-size: 32px;
+	font-weight: 600;
+	color: #2271b1;
+}
+
+.card {
+	background: #fff;
+	border: 1px solid #ccd0d4;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	margin-bottom: 20px;
+}
+
+.card-body {
+	padding: 20px;
+}
+
+.card-body h2 {
+	margin-top: 0;
+	margin-bottom: 15px;
+	font-size: 18px;
+}
+
+.card-body .description {
+	color: #646970;
+	font-size: 13px;
+	margin-top: 5px;
+}
