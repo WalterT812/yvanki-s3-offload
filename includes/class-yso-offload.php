@@ -926,8 +926,16 @@ class Yvanki_S3_Offload {
 							}
 							
 							if ( $attachment_id ) {
-								// Get S3 URL
 								$s3_url = $this->get_s3_url_for_content( $attachment_id, $absolute_url );
+								if ( ! $s3_url ) {
+									$s3_url = $this->generate_s3_url_from_path( $relative_path );
+								}
+								if ( $s3_url ) {
+									$url = esc_url( $s3_url );
+									$has_replacement = true;
+								}
+							} elseif ( ! empty( $relative_path ) ) {
+								$s3_url = $this->generate_s3_url_from_path( $relative_path );
 								if ( $s3_url ) {
 									$url = esc_url( $s3_url );
 									$has_replacement = true;
@@ -1077,13 +1085,18 @@ class Yvanki_S3_Offload {
 				}
 				
 				if ( ! $attachment_id ) {
-					continue;
-				}
-
-				// Get S3 URL
-				$s3_url = $this->get_s3_url_for_content( $attachment_id, $original_url );
-				if ( ! $s3_url ) {
-					continue;
+					$s3_url = $this->generate_s3_url_from_path( $relative_path );
+					if ( ! $s3_url ) {
+						continue;
+					}
+				} else {
+					$s3_url = $this->get_s3_url_for_content( $attachment_id, $original_url );
+					if ( ! $s3_url ) {
+						$s3_url = $this->generate_s3_url_from_path( $relative_path );
+					}
+					if ( ! $s3_url ) {
+						continue;
+					}
 				}
 
 				// Build replacement
